@@ -20,3 +20,5 @@ def test_invalid_quantity(client):
     assert response.status_code == 422
 
 def test_not_found(client):
+    response = client.get("/orders/999")
+    assert response.status_code == 404
